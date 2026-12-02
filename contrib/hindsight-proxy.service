@@ -1,0 +1,12 @@
+[Unit]
+Description=hindsight-proxy: automatic memory for Claude Code
+After=network.target
+
+[Service]
+ExecStart=%h/go/bin/hindsight-proxy
+Restart=always
+RestartSec=2
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=default.target

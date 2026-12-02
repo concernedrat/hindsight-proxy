@@ -1,0 +1,30 @@
+# ~/.config/hindsight-proxy/config.toml — every key is optional.
+
+listen    = "127.0.0.1:8787"
+upstream  = "https://api.anthropic.com"
+log_level = "info"
+
+[hindsight]
+url  = "http://localhost:8888"
+bank = "team"
+
+[gate]
+model           = "claude-haiku-5-5"
+key_file        = "~/hindsight-key.txt"   # API key for the gate model only
+timeout_seconds = 8                       # on timeout the raw prompt is used as the query
+
+[recall]
+enabled              = true
+min_score            = 0.3    # drop results with scores.final below this; tune from the "turn" log lines
+max_tokens           = 1500   # cap per prompt for recalled facts
+bootstrap            = true   # standing knowledge pages on the first prompt of a session
+bootstrap_max_tokens = 3000
+
+[retain]
+enabled    = true
+queue_size = 64
+max_chars  = 4000             # per side (prompt / answer) of a retained turn
+
+[store]
+path = "~/.local/share/hindsight-proxy/proxy.db"  # turns, retain log, counters, UI settings (SQLite)
+keep = 20000                                       # turns and retains kept, each
